@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARTools - Design System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Color Palette */
+            --color-primary: #4f46e5;
+            --color-primary-hover: #4338ca;
+            --color-secondary: #0ea5e9;
+            --color-accent: #f43f5e;
+            
+            /* UI Colors */
+            --color-bg-base: #f8fafc;
+            --color-bg-surface: #ffffff;
+            --color-bg-alt: #f1f5f9;
+            
+            /* Text Colors */
+            --color-text-main: #0f172a;
+            --color-text-muted: #64748b;
+            --color-text-inverse: #ffffff;
+            
+            /* Status Colors */
+            --color-success: #10b981;
+            --color-warning: #f59e0b;
+            --color-error: #ef4444;
+            --color-info: #3b82f6;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            
+            /* Border Radius */
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-full: 9999px;
+
+            /* Spacing */
+            --space-2: 0.5rem;
+            --space-4: 1rem;
+            --space-6: 1.5rem;
+            --space-8: 2rem;
+            
+            /* Transitions */
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg-base);
+            color: var(--color-text-main);
+            line-height: 1.5;
+            padding-bottom: 4rem;
+        }
+
+        header {
+            background-color: var(--color-bg-surface);
+            padding: var(--space-8) var(--space-8);
+            border-bottom: 1px solid var(--color-bg-alt);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: var(--space-8);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-6);
+        }
+
+        .section {
+            background-color: var(--color-bg-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-8);
+            margin-bottom: var(--space-8);
+            box-shadow: var(--shadow-md);
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .section:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: var(--space-6);
+            padding-bottom: var(--space-4);
+            border-bottom: 1px solid var(--color-bg-alt);
+            color: var(--color-text-main);
+        }
+
+        /* Color Palette Grid */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: var(--space-6);
+        }
+
+        .color-swatch {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--color-bg-alt);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .color-preview {
+            height: 100px;
+            width: 100%;
+        }
+
+        .color-info {
+            padding: var(--space-4);
+            background: var(--color-bg-surface);
+        }
+
+        .color-name {
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .color-var {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            font-family: monospace;
+        }
+
+        /* Typography */
+        .type-preview {
+            margin-bottom: var(--space-6);
+        }
+        
+        .type-preview:last-child {
+            margin-bottom: 0;
+        }
+
+        .type-preview h1 { font-size: 2.5rem; font-weight: 700; line-height: 1.2; }
+        .type-preview h2 { font-size: 2rem; font-weight: 600; line-height: 1.3; }
+        .type-preview h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.4; }
+        .type-preview p.lead { font-size: 1.125rem; color: var(--color-text-muted); }
+        .type-preview p.body { font-size: 1rem; color: var(--color-text-main); }
+        .type-preview p.small { font-size: 0.875rem; color: var(--color-text-muted); }
+
+        .type-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-text-muted);
+            margin-bottom: 0.25rem;
+            display: block;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-4);
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 1.25rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            border: 1px solid transparent;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: var(--color-text-inverse);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background-color: var(--color-bg-alt);
+            color: var(--color-text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: #e2e8f0;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--color-text-muted);
+            color: var(--color-text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+            background-color: rgba(79, 70, 229, 0.05);
+        }
+
+        .btn-ghost {
+            background-color: transparent;
+            color: var(--color-primary);
+        }
+
+        .btn-ghost:hover {
+            background-color: rgba(79, 70, 229, 0.1);
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: var(--space-4);
+            max-width: 400px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--color-text-main);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.625rem 0.875rem;
+            font-size: 0.875rem;
+            font-family: inherit;
+            color: var(--color-text-main);
+            background-color: var(--color-bg-surface);
+            border: 1px solid #cbd5e1;
+            border-radius: var(--radius-md);
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: #94a3b8;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.125rem 0.625rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border-radius: var(--radius-full);
+        }
+
+        .badge-success { background-color: #d1fae5; color: #047857; }
+        .badge-warning { background-color: #fef3c7; color: #b45309; }
+        .badge-error { background-color: #fee2e2; color: #b91c1c; }
+        .badge-info { background-color: #dbeafe; color: #1d4ed8; }
+
+        /* Card Component */
+        .card {
+            background-color: var(--color-bg-surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-bg-alt);
+            overflow: hidden;
+            max-width: 350px;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%);
+        }
+
+        .card-body {
+            padding: var(--space-6);
+        }
+
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-text {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-4);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-title">🎨 Design System</div>
+        <div class="header-subtitle" style="font-size: 0.875rem; color: var(--color-text-muted);">ARTools</div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Colors Section -->
+        <section class="section">
+            <h2 class="section-title">Color Palette</h2>
+            <div class="color-grid">
+                <div class="color-swatch">
+                    <div class="color-preview" style="background-color: var(--color-primary);"></div>
+                    <div class="color-info">
+                        <div class="color-name">Primary</div>
+                        <div class="color-var">--color-primary</div>
+                    </div>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-preview" style="background-color: var(--color-secondary);"></div>
+                    <div class="color-info">
+                        <div class="color-name">Secondary</div>
+                        <div class="color-var">--color-secondary</div>
+                    </div>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-preview" style="background-color: var(--color-accent);"></div>
+                    <div class="color-info">
+                        <div class="color-name">Accent</div>
+                        <div class="color-var">--color-accent</div>
+                    </div>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-preview" style="background-color: var(--color-text-main);"></div>
+                    <div class="color-info">
+                        <div class="color-name">Text Main</div>
+                        <div class="color-var">--color-text-main</div>
+                    </div>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-preview" style="background-color: var(--color-bg-alt);"></div>
+                    <div class="color-info">
+                        <div class="color-name">Background Alt</div>
+                        <div class="color-var">--color-bg-alt</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Typography Section -->
+        <section class="section">
+            <h2 class="section-title">Typography</h2>
+            
+            <div class="type-preview">
+                <span class="type-label">Heading 1 - 40px / 700</span>
+                <h1>The quick brown fox jumps over the lazy dog</h1>
+            </div>
+            <div class="type-preview">
+                <span class="type-label">Heading 2 - 32px / 600</span>
+                <h2>The quick brown fox jumps over the lazy dog</h2>
+            </div>
+            <div class="type-preview">
+                <span class="type-label">Heading 3 - 24px / 600</span>
+                <h3>The quick brown fox jumps over the lazy dog</h3>
+            </div>
+            <div class="type-preview">
+                <span class="type-label">Body Lead - 18px / 400</span>
+                <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </div>
+            <div class="type-preview">
+                <span class="type-label">Body Normal - 16px / 400</span>
+                <p class="body">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            </div>
+        </section>
+
+        <!-- Buttons Section -->
+        <section class="section">
+            <h2 class="section-title">Buttons</h2>
+            <div class="btn-group">
+                <button class="btn btn-primary">Primary Button</button>
+                <button class="btn btn-secondary">Secondary Button</button>
+                <button class="btn btn-outline">Outline Button</button>
+                <button class="btn btn-ghost">Ghost Button</button>
+                <!-- Disabled state demo -->
+                <button class="btn btn-primary" disabled style="opacity: 0.6; cursor: not-allowed;">Disabled</button>
+            </div>
+        </section>
+
+        <!-- Form Elements Section -->
+        <section class="section">
+            <h2 class="section-title">Form Elements</h2>
+            <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-input" placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-input" placeholder="••••••••">
+            </div>
+        </section>
+
+        <!-- Elements Section (Badges & Cards) -->
+        <section class="section">
+            <h2 class="section-title">UI Components</h2>
+            
+            <div style="margin-bottom: var(--space-6);">
+                <span class="type-label" style="margin-bottom: var(--space-2);">Status Badges</span>
+                <div class="btn-group">
+                    <span class="badge badge-success">Success</span>
+                    <span class="badge badge-warning">Warning</span>
+                    <span class="badge badge-error">Error</span>
+                    <span class="badge badge-info">Info</span>
+                </div>
+            </div>
+
+            <div>
+                <span class="type-label" style="margin-bottom: var(--space-4);">Card Component</span>
+                <div class="card">
+                    <div class="card-img"></div>
+                    <div class="card-body">
+                        <div class="card-title">Project Title</div>
+                        <p class="card-text">A brief description of the project goes here. It provides a quick overview of what this item represents.</p>
+                        <button class="btn btn-outline" style="width: 100%;">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+</body>
+</html>

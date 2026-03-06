@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AURA PEN - The Ultimate Writing Instrument</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- GSAP & Lenis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
+
+    <style>
+        /* Core & Reset from Design System */
+        :root {
+            --bg-body: #ffffff;
+            --text-main: #09090b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Animations */
+        @keyframes animationIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+                filter: blur(10px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0px);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        .animate-on-scroll.active {
+            animation: animationIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .delay-100 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-300 {
+            animation-delay: 0.3s;
+        }
+
+        .text-reveal-wrapper {
+            overflow: hidden;
+            display: inline-flex;
+            vertical-align: bottom;
+        }
+
+        .text-reveal-content {
+            transform: translateY(110%);
+            opacity: 0;
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease;
+            display: block;
+        }
+
+        .reveal-active .text-reveal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .text-stroke-outline {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(0, 0, 0, 0.15);
+            transition: all 0.5s ease;
+        }
+
+        .text-stroke-outline:hover {
+            -webkit-text-stroke: 1px rgba(0, 0, 0, 1);
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .animate-spin-slow {
+            animation: spin 4s linear infinite;
+        }
+
+        /* Specific Hero Section Layout */
+        .hero-container {
+            position: relative;
+            min-height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Video container taking up the right half of the screen and fading into left */
+        .video-container {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 55vw;
+            height: 100%;
+            z-index: 0;
+            -webkit-mask-image: linear-gradient(to left, black 60%, transparent);
+            mask-image: linear-gradient(to left, black 60%, transparent);
+        }
+
+        @media (max-width: 768px) {
+            .video-container {
+                width: 100vw;
+                opacity: 0.15;
+                -webkit-mask-image: none;
+                mask-image: none;
+            }
+        }
+
+        .hero-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Ensure it covers gracefully */
+        }
+
+        .content-container {
+            position: relative;
+            z-index: 10;
+            width: 50vw;
+            padding-left: 10vw;
+            padding-right: 5vw;
+        }
+
+        @media (max-width: 768px) {
+            .content-container {
+                width: 100vw;
+                padding: 0 8vw;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-black selection:text-white">
+
+    <!-- Header / Navigation (Minimal) -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-[1920px] mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2 group cursor-pointer">
+                <div
+                    class="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center transition-transform group-hover:rotate-90">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+                            stroke="currentColor" stroke-width="2" />
+                        <path d="M12 16L16 12L12 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <span class="font-bold tracking-tight text-lg">AURA<span
+                        class="font-light text-gray-400">PEN</span></span>
+            </div>
+            <button
+                class="px-5 py-2 bg-black text-white text-xs font-mono uppercase tracking-widest rounded-full hover:bg-gray-800 transition-colors">
+                Pre-order
+            </button>
+        </div>
+    </header>
+
+    <div class="hero-container bg-white" id="hero-scroll-container">
+
+        <!-- Video Section (Right) -->
+        <div class="video-container">
+            <video id="hero-video" class="hero-video" muted playsinline preload="auto">
+                <source src="assets/Marker_pen_writing_on_notebook_delpmaspu_.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+        <div class="content-container flex flex-col justify-center items-start md:items-start" id="hero-content">
+
+            <div class="flex items-center gap-4 mb-6">
+                <span class="w-2 h-2 bg-black rounded-full animate-pulse"></span>
+                <span class="text-xs font-mono uppercase tracking-[0.3em] text-gray-400">Signature
+                    Edition</span>
+            </div>
+
+            <h1 class="text-6xl md:text-7xl lg:text-8xl leading-[0.9] font-bold tracking-tighter mb-6" id="hero-title">
+                <div class="text-reveal-wrapper">
+                    <span class="text-reveal-content text-black">THINK.</span>
+                </div><br>
+                <div class="text-reveal-wrapper">
+                    <span class="text-reveal-content text-black">WRITE.</span>
+                </div><br>
+                <div class="text-reveal-wrapper">
+                    <span
+                        class="text-reveal-content text-stroke-outline hover:text-black transition-colors duration-500 cursor-default">EVOLVE.</span>
+                </div>
+            </h1>
+
+            <p id="hero-desc"
+                class="text-lg md:text-xl text-gray-500 font-light max-w-md mb-10 leading-relaxed animate-on-scroll delay-200">
+                Experience precision engineered for the modern thinker. A flawless flow that translates your
+                ideas into reality.
+                <span class="text-black font-medium block mt-2">The ultimate writing instrument.</span>
+            </p>
+
+            <div class="flex items-center gap-6 animate-on-scroll delay-300" id="hero-btn">
+                <!-- Beam Button from Design System -->
+                <button
+                    class="group relative flex items-center justify-center overflow-hidden rounded-full p-[1px] transform hover:scale-105 transition-transform duration-300">
+                    <span
+                        class="absolute inset-[-1000%] animate-spin-slow bg-[conic-gradient(from_0deg,transparent_0_340deg,#000_360deg)]"></span>
+                    <span
+                        class="relative flex h-full w-full items-center rounded-full bg-white px-8 py-4 ring-1 ring-black/5">
+                        <span class="font-mono text-xs font-bold uppercase tracking-widest mr-2 cursor-pointer">Buy
+                            Now</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                            class="transition-transform group-hover:translate-x-1">
+                            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="black" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Informational Blocks to Reveal on Scroll -->
+        <div class="content-container absolute top-0 left-0 h-full flex flex-col justify-center items-start pointer-events-none z-20"
+            id="info-blocks-container">
+            <div class="flex flex-col gap-6 w-full max-w-md" id="info-blocks">
+
+                <!-- Block 1 -->
+                <div
+                    class="info-card bg-white/80 backdrop-blur-md border border-gray-100 p-8 rounded-2xl shadow-xl pointer-events-auto opacity-0 translate-y-10">
+                    <h3 class="text-xl font-bold mb-2">Engenharia Premium</h3>
+                    <p class="text-sm text-gray-600">
+                        [ Insira aqui as informações detalhadas sobre o peso, o metal e a textura da caneta. ]
+                    </p>
+                </div>
+
+                <!-- Block 2 -->
+                <div
+                    class="info-card bg-[#09090b]/90 backdrop-blur-md text-white p-8 rounded-2xl shadow-xl pointer-events-auto opacity-0 translate-y-10">
+                    <h3 class="text-xl font-bold mb-2 text-white">Fluxo de Tinta Constante</h3>
+                    <p class="text-sm text-gray-400">
+                        [ Insira aqui as informações sobre a durabilidade da carga, maciez da ponta, etc. ]
+                    </p>
+                </div>
+
+                <!-- Block 3 -->
+                <div
+                    class="info-card bg-white/80 backdrop-blur-md border border-gray-100 p-8 rounded-2xl shadow-xl pointer-events-auto opacity-0 translate-y-10">
+                    <h3 class="text-xl font-bold mb-2">Garantia Vitalícia</h3>
+                    <p class="text-sm text-gray-600">
+                        [ Detalhes sobre a garantia, suporte e como comprar refis. ]
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div id="hero-scroll-indicator"
+            class="absolute bottom-12 left-6 md:left-[10vw] flex flex-col items-center gap-2 animate-bounce opacity-50 z-20">
+            <span class="text-[10px] font-mono text-gray-400 uppercase tracking-widest">Scroll</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 5V19M12 19L5 12M12 19L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </div>
+
+    </div>
+
+    <!-- A Spacer to allow the scroll scrubbing to happen without leaving the section immediately -->
+    <div class="w-full bg-white" style="height: 150vh; margin-top: -100vh;" id="scroll-spacer"></div>
+
+    <main>
+        <!-- Section 01 // Details (Segunda Dobra) -->
+        <section id="features"
+            class="min-h-screen bg-white py-24 md:py-32 border-t border-gray-100 relative z-10 flex items-center">
+
+            <div
+                class="max-w-[1920px] mx-auto px-6 md:px-12 w-full flex flex-col md:flex-row items-center gap-16 lg:gap-24">
+
+                <!-- Left: Pen Image -->
+                <div class="w-full md:w-1/2 flex justify-center items-center animate-on-scroll">
+                    <!-- Image Wrapper -->
+                    <div
+                        class="relative w-full aspect-square max-w-2xl flex items-center justify-center bg-[#f8f8f8] rounded-3xl overflow-hidden group">
+                        <!-- Note: Adjust the src to point to the exact name of the file you uploaded into the assets folder -->
+                        <img src="assets/caneta.png" alt="Artools Pigmentum"
+                            class="w-3/4 h-auto object-contain transform group-hover:scale-105 transition-transform duration-700 ease-out">
+                    </div>
+                </div>
+
+                <!-- Right: Topics -->
+                <div class="w-full md:w-1/2 flex flex-col justify-center">
+                    <span
+                        class="text-xs font-mono uppercase tracking-widest text-gray-400 block mb-6 animate-on-scroll">01
+                        // Design & Engenharia</span>
+                    <h2
+                        class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-12 animate-on-scroll delay-100">
+                        Precisão em cada traço.
+                    </h2>
+
+                    <div class="space-y-12">
+                        <!-- Topic 1 -->
+                        <div class="flex gap-6 animate-on-scroll delay-200">
+                            <div
+                                class="flex-shrink-0 w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center font-mono text-sm font-bold">
+                                01</div>
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-3">Ponta Ultrafina 0.1</h3>
+                                <p class="text-gray-500 leading-relaxed font-light">
+                                    A ponta de alta precisão garante traços consistentes e perfeitamente controlados.
+                                    Ideal para desenhos técnicos, ilustrações detalhadas e escrita impecável.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Topic 2 -->
+                        <div class="flex gap-6 animate-on-scroll delay-300">
+                            <div
+                                class="flex-shrink-0 w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center font-mono text-sm font-bold">
+                                02</div>
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-3">Tinta Pigmentada</h3>
+                                <p class="text-gray-500 leading-relaxed font-light">
+                                    Fórmula exclusiva com preto profundo, resistente à água e ao desbotamento. Suas
+                                    artes e documentos preservados com intensidade máxima e secagem rápida.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Topic 3 -->
+                        <div class="flex gap-6 animate-on-scroll delay-300">
+                            <div
+                                class="flex-shrink-0 w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center font-mono text-sm font-bold">
+                                03</div>
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold mb-3">Design Minimalista</h3>
+                                <p class="text-gray-500 leading-relaxed font-light">
+                                    Corpo elegante em tom off-white com acabamento fosco. O clip de metal e o
+                                    balanceamento perfeito evitam fadiga durante longas sessões criativas.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#09090b] text-white py-24 px-6 relative overflow-hidden">
+        <div class="max-w-[1920px] mx-auto text-center">
+            <h2 class="text-4xl md:text-7xl font-bold tracking-tighter mb-12">
+                Make your <span class="text-stroke-outline text-white opacity-50">mark.</span>
+            </h2>
+            <div
+                class="mt-20 flex flex-col md:flex-row justify-between items-center border-t border-gray-800 pt-8 gap-6">
+                <div class="text-center md:text-left">
+                    <span class="font-bold block tracking-widest">AURA<span
+                            class="font-light text-gray-400">PEN</span></span>
+                    <span class="text-xs text-gray-500">© 2026 All Rights Reserved.</span>
+                </div>
+                <div class="flex gap-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Init Lenis smooth scroll
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+            infinite: false,
+        })
+
+        function raf(time) {
+            lenis.raf(time)
+            requestAnimationFrame(raf)
+        }
+        requestAnimationFrame(raf)
+
+        // Init GSAP ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const video = document.getElementById('hero-video');
+
+            // Ensure the video plays automatically and loops independently
+            video.muted = true;
+            video.loop = true;
+            video.setAttribute('playsinline', ''); // Essential for iOS autoplay
+
+            // Promise handling for autoplay policies
+            const playPromise = video.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(error => {
+                    console.warn("Autoplay prevented:", error);
+                });
+            }
+
+            // --- SCROLL ANIMATIONS --- //
+
+            // Pin the hero section while we scrub through its internal animations
+            ScrollTrigger.create({
+                trigger: "#hero-scroll-container",
+                start: "top top",
+                end: "+=250%", // How long the pinning lasts to do the animations
+                pin: true,
+                anticipatePin: 1
+            });
+
+            // Timeline to handle the fading of original text out, and new cards in
+            const tfFade = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "#hero-scroll-container",
+                    start: "top top",
+                    end: "+=250%",
+                    scrub: 2 // Make the scrub much softer and looser
+                }
+            });
+
+            // 1. Fade the main text and button OUT and move them UP
+            tfFade.to(["#hero-title", "#hero-desc", "#hero-btn", "#hero-scroll-indicator"], {
+                opacity: 0,
+                y: -100,
+                stagger: 0.05,
+                duration: 1.5,
+                ease: "power2.inOut"
+            });
+
+            // 2. Fade the info blocks IN and move them UP simultaneously
+            tfFade.to(".info-card", {
+                opacity: 1,
+                y: 0,
+                stagger: 0.3, // Bigger stagger effect on blocks
+                duration: 2.5,
+                ease: "power3.out"
+            }, "-=1.0"); // Overlap slightly with the fade out for fluidity
+
+            // Trigger entrance animation for text title
+            setTimeout(() => {
+                const title = document.getElementById('hero-title');
+                if (title) title.classList.add('reveal-active');
+
+                // Active animate-on-scroll classes that are visible on load
+                document.querySelectorAll('.animate-on-scroll:not(.active)').forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight) {
+                        el.classList.add('active');
+                    }
+                });
+            }, 300);
+
+            // Intersection Observer for other animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        if (entry.target.querySelector('.text-reveal-wrapper')) {
+                            entry.target.classList.add('reveal-active');
+                        }
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            // Exclude items handled by GSAP from normal observer
+            document.querySelectorAll('.animate-on-scroll:not(#hero-desc):not(#hero-btn)').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+
+</html>
