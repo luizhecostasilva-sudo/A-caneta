@@ -94,7 +94,35 @@ function toggleLoginModal() {
         // Wait for inner content to shrink/fade, then hide the whole backdrop
         setTimeout(() => {
             modal.classList.add('opacity-0', 'pointer-events-none');
-            lenis.start(); // Resume scrolling
+            // Only resume scrolling if the register modal isn't simultaneously opening
+            if (document.getElementById('register-modal').classList.contains('opacity-0')) {
+                lenis.start();
+            }
+        }, 300);
+    }
+}
+
+// --- REGISTER MODAL LOGIC --- //
+function toggleRegisterModal() {
+    const modal = document.getElementById('register-modal');
+    const modalContent = document.getElementById('register-modal-content');
+
+    if (modal.classList.contains('opacity-0')) {
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+            modalContent.classList.remove('scale-95', 'opacity-0');
+            modalContent.classList.add('scale-100', 'opacity-100');
+        }, 10);
+        lenis.stop();
+    } else {
+        modalContent.classList.remove('scale-100', 'opacity-100');
+        modalContent.classList.add('scale-95', 'opacity-0');
+        setTimeout(() => {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            // Only resume scrolling if the login modal isn't simultaneously opening
+            if (document.getElementById('login-modal').classList.contains('opacity-0')) {
+                lenis.start();
+            }
         }, 300);
     }
 }
