@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="scroll-smooth" lang="pt-BR">
+<html lang="pt-BR">
 
 <head>
     <meta charset="utf-8" />
@@ -26,11 +26,27 @@
             --text-main: #09090b;
         }
 
+        /* Lenis Standard CSS */
+        html.lenis {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-body);
             color: var(--text-main);
-            overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -116,15 +132,6 @@
             animation: spin 4s linear infinite;
         }
 
-        /* Specific Hero Section Layout */
-        .hero-container {
-            position: relative;
-            min-height: 100vh;
-            width: 100vw;
-            display: flex;
-            align-items: center;
-        }
-
         /* Video container taking up the right half of the screen and fading into left */
         .video-container {
             position: absolute;
@@ -139,7 +146,7 @@
 
         @media (max-width: 768px) {
             .video-container {
-                width: 100vw;
+                width: 100%;
                 opacity: 0.15;
                 -webkit-mask-image: none;
                 mask-image: none;
@@ -163,7 +170,7 @@
 
         @media (max-width: 768px) {
             .content-container {
-                width: 100vw;
+                width: 100%;
                 padding: 0 8vw;
                 text-align: left;
             }
@@ -192,120 +199,134 @@
                 <span class="font-bold tracking-tight text-lg">AURA<span
                         class="font-light text-gray-400">PEN</span></span>
             </div>
-            <button
-                class="px-5 py-2 bg-black text-white text-xs font-mono uppercase tracking-widest rounded-full hover:bg-gray-800 transition-colors">
-                Pre-order
-            </button>
-        </div>
-    </header>
 
-    <div class="hero-container bg-white" id="hero-scroll-container">
+            <div class="flex items-center gap-6">
+                <!-- Login Button -->
+                <button onclick="toggleLoginModal()"
+                    class="text-xs font-mono uppercase tracking-widest text-gray-500 hover:text-black transition-colors focus:outline-none">
+                    Login
+                </button>
 
-        <!-- Video Section (Right) -->
-        <div class="video-container">
-            <video id="hero-video" class="hero-video" muted playsinline preload="auto">
-                <source src="assets/Marker_pen_writing_on_notebook_delpmaspu_.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-        </div>
-
-        <div class="content-container flex flex-col justify-center items-start md:items-start" id="hero-content">
-
-            <div class="flex items-center gap-4 mb-6">
-                <span class="w-2 h-2 bg-black rounded-full animate-pulse"></span>
-                <span class="text-xs font-mono uppercase tracking-[0.3em] text-gray-400">Signature
-                    Edition</span>
-            </div>
-
-            <h1 class="text-6xl md:text-7xl lg:text-8xl leading-[0.9] font-bold tracking-tighter mb-6" id="hero-title">
-                <div class="text-reveal-wrapper">
-                    <span class="text-reveal-content text-black">THINK.</span>
-                </div><br>
-                <div class="text-reveal-wrapper">
-                    <span class="text-reveal-content text-black">WRITE.</span>
-                </div><br>
-                <div class="text-reveal-wrapper">
-                    <span
-                        class="text-reveal-content text-stroke-outline hover:text-black transition-colors duration-500 cursor-default">EVOLVE.</span>
-                </div>
-            </h1>
-
-            <p id="hero-desc"
-                class="text-lg md:text-xl text-gray-500 font-light max-w-md mb-10 leading-relaxed animate-on-scroll delay-200">
-                Experience precision engineered for the modern thinker. A flawless flow that translates your
-                ideas into reality.
-                <span class="text-black font-medium block mt-2">The ultimate writing instrument.</span>
-            </p>
-
-            <div class="flex items-center gap-6 animate-on-scroll delay-300" id="hero-btn">
-                <!-- Beam Button from Design System -->
-                <button
-                    class="group relative flex items-center justify-center overflow-hidden rounded-full p-[1px] transform hover:scale-105 transition-transform duration-300">
-                    <span
-                        class="absolute inset-[-1000%] animate-spin-slow bg-[conic-gradient(from_0deg,transparent_0_340deg,#000_360deg)]"></span>
-                    <span
-                        class="relative flex h-full w-full items-center rounded-full bg-white px-8 py-4 ring-1 ring-black/5">
-                        <span class="font-mono text-xs font-bold uppercase tracking-widest mr-2 cursor-pointer">Buy
-                            Now</span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
-                            class="transition-transform group-hover:translate-x-1">
-                            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="black" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                    </span>
+                <button onclick="buyJoke()"
+                    class="px-5 py-2 bg-black text-white text-xs font-mono uppercase tracking-widest rounded-full hover:bg-gray-800 transition-colors">
+                    Pre-order
                 </button>
             </div>
         </div>
+    </header>
 
-        <!-- Informational Blocks to Reveal on Scroll -->
-        <div class="content-container absolute top-0 left-0 h-full flex flex-col justify-center items-start pointer-events-none z-20"
-            id="info-blocks-container">
-            <div class="flex flex-col gap-6 w-full max-w-md" id="info-blocks">
+    <div class="relative w-full" style="min-height: 200vh;">
 
-                <!-- Block 1 -->
-                <div
-                    class="info-card bg-white/80 backdrop-blur-md border border-gray-100 p-8 rounded-2xl shadow-xl pointer-events-auto opacity-0 translate-y-10">
-                    <h3 class="text-xl font-bold mb-2">Engenharia Premium</h3>
-                    <p class="text-sm text-gray-600">
-                        [ Insira aqui as informações detalhadas sobre o peso, o metal e a textura da caneta. ]
-                    </p>
-                </div>
-
-                <!-- Block 2 -->
-                <div
-                    class="info-card bg-[#09090b]/90 backdrop-blur-md text-white p-8 rounded-2xl shadow-xl pointer-events-auto opacity-0 translate-y-10">
-                    <h3 class="text-xl font-bold mb-2 text-white">Fluxo de Tinta Constante</h3>
-                    <p class="text-sm text-gray-400">
-                        [ Insira aqui as informações sobre a durabilidade da carga, maciez da ponta, etc. ]
-                    </p>
-                </div>
-
-                <!-- Block 3 -->
-                <div
-                    class="info-card bg-white/80 backdrop-blur-md border border-gray-100 p-8 rounded-2xl shadow-xl pointer-events-auto opacity-0 translate-y-10">
-                    <h3 class="text-xl font-bold mb-2">Garantia Vitalícia</h3>
-                    <p class="text-sm text-gray-600">
-                        [ Detalhes sobre a garantia, suporte e como comprar refis. ]
-                    </p>
-                </div>
-
+        <!-- Sticky Video Background (Right side) -->
+        <div class="sticky top-0 w-full h-screen overflow-hidden z-0">
+            <div class="absolute right-0 top-0 w-full md:w-[55vw] h-full z-0"
+                style="-webkit-mask-image: linear-gradient(to left, black 60%, transparent); mask-image: linear-gradient(to left, black 60%, transparent);">
+                <video id="hero-video" class="w-full h-full object-cover" muted playsinline preload="auto" loop
+                    autoplay>
+                    <source src="assets/Marker_pen_writing_on_notebook_delpmaspu_.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
             </div>
+            <!-- Background for the left side text so it's readable if video extends -->
+            <div class="absolute left-0 top-0 w-full md:w-[50vw] h-full bg-white z-0"></div>
         </div>
 
-        <!-- Scroll Indicator -->
-        <div id="hero-scroll-indicator"
-            class="absolute bottom-12 left-6 md:left-[10vw] flex flex-col items-center gap-2 animate-bounce opacity-50 z-20">
-            <span class="text-[10px] font-mono text-gray-400 uppercase tracking-widest">Scroll</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 5V19M12 19L5 12M12 19L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" />
-            </svg>
-        </div>
+        <!-- Scrollable Content Layer (Left Side) -->
+        <div class="relative z-10 w-full -mt-[100vh]">
 
+            <!-- First Fold: Hero Text -->
+            <div class="h-screen flex flex-col justify-center items-start content-container bg-white/80 md:bg-transparent backdrop-blur-sm md:backdrop-blur-none"
+                id="hero-content">
+                <div class="flex items-center gap-4 mb-6 mt-16 md:mt-0">
+                    <span class="w-2 h-2 bg-black rounded-full animate-pulse"></span>
+                    <span class="text-xs font-mono uppercase tracking-[0.3em] text-gray-400">Signature Edition</span>
+                </div>
+
+                <h1 class="text-6xl md:text-7xl lg:text-8xl leading-[0.9] font-bold tracking-tighter mb-6"
+                    id="hero-title">
+                    <div class="text-reveal-wrapper">
+                        <span class="text-reveal-content text-black">THINK.</span>
+                    </div><br>
+                    <div class="text-reveal-wrapper">
+                        <span class="text-reveal-content text-black">WRITE.</span>
+                    </div><br>
+                    <div class="text-reveal-wrapper">
+                        <span
+                            class="text-reveal-content text-stroke-outline hover:text-black transition-colors duration-500 cursor-default">EVOLVE.</span>
+                    </div>
+                </h1>
+
+                <p id="hero-desc"
+                    class="text-lg md:text-xl text-gray-500 font-light max-w-md mb-10 leading-relaxed animate-on-scroll delay-200">
+                    Experience precision engineered for the modern thinker. A flawless flow that translates your ideas
+                    into reality.
+                    <span class="text-black font-medium block mt-2">The ultimate writing instrument.</span>
+                </p>
+
+                <div class="flex items-center gap-6 animate-on-scroll delay-300" id="hero-btn">
+                    <button onclick="buyJoke()"
+                        class="group relative flex items-center justify-center overflow-hidden rounded-full p-[1px] transform hover:scale-105 transition-transform duration-300">
+                        <span
+                            class="absolute inset-[-1000%] animate-spin-slow bg-[conic-gradient(from_0deg,transparent_0_340deg,#000_360deg)]"></span>
+                        <span
+                            class="relative flex h-full w-full items-center rounded-full bg-white px-8 py-4 ring-1 ring-black/5">
+                            <span class="font-mono text-xs font-bold uppercase tracking-widest mr-2 cursor-pointer">Buy
+                                Now</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                                class="transition-transform group-hover:translate-x-1">
+                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="black" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Scroll Indicator -->
+                <div id="hero-scroll-indicator"
+                    class="absolute bottom-12 left-6 md:left-[10vw] flex flex-col items-center gap-2 animate-bounce opacity-50 z-20">
+                    <span class="text-[10px] font-mono text-gray-400 uppercase tracking-widest">Scroll</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 5V19M12 19L5 12M12 19L19 12" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Second Fold: Informational Blocks -->
+            <div class="h-screen flex flex-col justify-center items-start content-container bg-white/80 md:bg-transparent backdrop-blur-sm md:backdrop-blur-none"
+                id="info-blocks-container">
+                <div class="flex flex-col gap-6 w-full max-w-md" id="info-blocks">
+
+                    <div
+                        class="info-card bg-white/90 backdrop-blur-md border border-gray-100 p-8 rounded-2xl shadow-xl pointer-events-auto animate-on-scroll">
+                        <h3 class="text-xl font-bold mb-2">Engenharia Premium</h3>
+                        <p class="text-sm text-gray-600">
+                            [ Insira aqui as informações detalhadas sobre o peso, o metal e a textura da caneta. ]
+                        </p>
+                    </div>
+
+                    <div
+                        class="info-card bg-[#09090b]/95 backdrop-blur-md text-white p-8 rounded-2xl shadow-xl pointer-events-auto animate-on-scroll delay-100">
+                        <h3 class="text-xl font-bold mb-2 text-white">Fluxo de Tinta Constante</h3>
+                        <p class="text-sm text-gray-400">
+                            [ Insira aqui as informações sobre a durabilidade da carga, maciez da ponta, etc. ]
+                        </p>
+                    </div>
+
+                    <div
+                        class="info-card bg-white/90 backdrop-blur-md border border-gray-100 p-8 rounded-2xl shadow-xl pointer-events-auto animate-on-scroll delay-200">
+                        <h3 class="text-xl font-bold mb-2">Garantia Vitalícia</h3>
+                        <p class="text-sm text-gray-600">
+                            [ Detalhes sobre a garantia, suporte e como comprar refis. ]
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
     </div>
-
-    <!-- A Spacer to allow the scroll scrubbing to happen without leaving the section immediately -->
-    <div class="w-full bg-white" style="height: 150vh; margin-top: -100vh;" id="scroll-spacer"></div>
 
     <main>
         <!-- Section 01 // Details (Segunda Dobra) -->
@@ -321,7 +342,7 @@
                     <div
                         class="relative w-full aspect-square max-w-2xl flex items-center justify-center bg-[#f8f8f8] rounded-3xl overflow-hidden group">
                         <!-- Note: Adjust the src to point to the exact name of the file you uploaded into the assets folder -->
-                        <img src="assets/caneta.png" alt="Artools Pigmentum"
+                        <img src="assets/caneta.png.png" alt="Artools Pigmentum"
                             class="w-3/4 h-auto object-contain transform group-hover:scale-105 transition-transform duration-700 ease-out">
                     </div>
                 </div>
@@ -383,7 +404,118 @@
 
             </div>
         </section>
+
+        <!-- Section 02 // Call to Action (Terceira Dobra) -->
+        <section id="cta"
+            class="min-h-[80vh] bg-black text-white py-24 md:py-32 flex flex-col items-center justify-center text-center relative overflow-hidden">
+            <!-- Background detail -->
+            <div
+                class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.05)_0%,transparent_70%)] pointer-events-none">
+            </div>
+
+            <div class="max-w-[1920px] mx-auto px-6 relative z-10 flex flex-col items-center">
+                <span class="text-xs font-mono uppercase tracking-widest text-gray-400 block mb-6 animate-on-scroll">02
+                    // O Próximo Passo</span>
+                <h2
+                    class="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter mb-8 animate-on-scroll delay-100">
+                    Eleve sua <br><span class="text-stroke-outline text-white opacity-50">Escrita.</span>
+                </h2>
+                <p class="text-xl text-gray-400 font-light mb-16 max-w-2xl animate-on-scroll delay-200">
+                    Não é apenas uma caneta. É a ferramenta definitiva para materializar suas ideias com precisão
+                    cirúrgica e estilo inconfundível.
+                </p>
+
+                <!-- Main Buy Button -->
+                <div class="animate-on-scroll delay-300">
+                    <button onclick="buyJoke()"
+                        class="group relative flex items-center justify-center overflow-hidden rounded-full p-[1px] transform hover:scale-105 transition-all duration-500">
+                        <!-- Botão Spinning Glow (adaptado para o fundo escuro) -->
+                        <span
+                            class="absolute inset-[-1000%] animate-spin-slow bg-[conic-gradient(from_0deg,transparent_0_340deg,#fff_360deg)] opacity-70"></span>
+                        <span
+                            class="relative flex h-full w-full items-center rounded-full bg-[#09090b] px-10 md:px-12 py-5 ring-1 ring-white/10 group-hover:bg-[#1a1a1c] transition-colors">
+                            <span class="font-mono text-sm font-bold uppercase tracking-widest mr-4 text-white">Comprar
+                                Agora</span>
+                            <span class="text-gray-500 font-mono text-sm mr-4">/</span>
+                            <span class="font-mono text-sm text-gray-300">R$ 149,00</span>
+                        </span>
+                    </button>
+                    <p class="text-xs text-gray-500 mt-6 font-mono tracking-widest uppercase">Acabamento refinado.
+                        Entrega Imediata.</p>
+                </div>
+            </div>
+        </section>
+
     </main>
+
+    <!-- Login Modal Overlay -->
+    <div id="login-modal"
+        class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-md" onclick="toggleLoginModal()"></div>
+
+        <!-- Modal Content -->
+        <div class="relative bg-white w-full max-w-md p-10 md:p-12 rounded-3xl shadow-2xl transform scale-95 opacity-0 transition-all duration-500"
+            id="login-modal-content">
+
+            <!-- Close Button -->
+            <button onclick="toggleLoginModal()"
+                class="absolute top-6 right-6 text-gray-400 hover:text-black transition-colors focus:outline-none">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <!-- Modal Header -->
+            <div class="mb-10 text-center">
+                <div class="inline-flex items-center gap-2 mb-4">
+                    <div class="w-6 h-6 bg-black text-white rounded-full flex items-center justify-center">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M12 16L16 12L12 8" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M8 12H16" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <span class="font-bold tracking-tight text-lg">AURA<span
+                            class="font-light text-gray-400">PEN</span></span>
+                </div>
+                <h3 class="text-2xl font-bold tracking-tight text-gray-900">Sign in to your account</h3>
+                <p class="text-sm text-gray-500 mt-2 font-light">Enter your details to access your dashboard.</p>
+            </div>
+
+            <!-- Form -->
+            <form class="space-y-6" onsubmit="event.preventDefault();">
+                <div>
+                    <label class="block text-xs font-mono uppercase tracking-wider text-gray-500 mb-2">Email
+                        Address</label>
+                    <input type="email" placeholder="you@example.com"
+                        class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-black/5 focus:border-gray-300 transition-all text-sm font-medium">
+                </div>
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="block text-xs font-mono uppercase tracking-wider text-gray-500">Password</label>
+                        <a href="#" class="text-xs text-black font-medium hover:underline">Forgot?</a>
+                    </div>
+                    <input type="password" placeholder="••••••••"
+                        class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-black/5 focus:border-gray-300 transition-all font-medium text-lg tracking-widest">
+                </div>
+
+                <button type="submit"
+                    class="w-full py-4 mt-8 bg-black text-white text-xs font-mono uppercase tracking-widest rounded-xl hover:bg-gray-800 transition-colors shadow-lg shadow-black/10">
+                    Sign In
+                </button>
+            </form>
+
+            <p class="text-center text-sm text-gray-500 mt-8 font-light">
+                Don't have an account? <a href="#" class="text-black font-medium hover:underline">Create one</a>
+            </p>
+        </div>
+    </div>
 
     <!-- Footer -->
     <footer class="bg-[#09090b] text-white py-24 px-6 relative overflow-hidden">
@@ -447,44 +579,7 @@
 
             // --- SCROLL ANIMATIONS --- //
 
-            // Pin the hero section while we scrub through its internal animations
-            ScrollTrigger.create({
-                trigger: "#hero-scroll-container",
-                start: "top top",
-                end: "+=250%", // How long the pinning lasts to do the animations
-                pin: true,
-                anticipatePin: 1
-            });
-
-            // Timeline to handle the fading of original text out, and new cards in
-            const tfFade = gsap.timeline({
-                scrollTrigger: {
-                    trigger: "#hero-scroll-container",
-                    start: "top top",
-                    end: "+=250%",
-                    scrub: 2 // Make the scrub much softer and looser
-                }
-            });
-
-            // 1. Fade the main text and button OUT and move them UP
-            tfFade.to(["#hero-title", "#hero-desc", "#hero-btn", "#hero-scroll-indicator"], {
-                opacity: 0,
-                y: -100,
-                stagger: 0.05,
-                duration: 1.5,
-                ease: "power2.inOut"
-            });
-
-            // 2. Fade the info blocks IN and move them UP simultaneously
-            tfFade.to(".info-card", {
-                opacity: 1,
-                y: 0,
-                stagger: 0.3, // Bigger stagger effect on blocks
-                duration: 2.5,
-                ease: "power3.out"
-            }, "-=1.0"); // Overlap slightly with the fade out for fluidity
-
-            // Trigger entrance animation for text title
+            // Trigger entrance animation for text title and blocks on load
             setTimeout(() => {
                 const title = document.getElementById('hero-title');
                 if (title) title.classList.add('reveal-active');
@@ -510,9 +605,44 @@
                 });
             }, { threshold: 0.1 });
 
-            // Exclude items handled by GSAP from normal observer
-            document.querySelectorAll('.animate-on-scroll:not(#hero-desc):not(#hero-btn)').forEach(el => observer.observe(el));
+            // Ensure other items animate on scroll
+            document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
         });
+
+        // --- LOGIN MODAL LOGIC --- //
+        function toggleLoginModal() {
+            const modal = document.getElementById('login-modal');
+            const modalContent = document.getElementById('login-modal-content');
+
+            // If it's currently hidden (opacity-0), we show it
+            if (modal.classList.contains('opacity-0')) {
+                // Remove hidden/pointer-events state
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+
+                // Add active state to inner content
+                setTimeout(() => {
+                    modalContent.classList.remove('scale-95', 'opacity-0');
+                    modalContent.classList.add('scale-100', 'opacity-100');
+                }, 10);
+
+                // Pause Lenis smooth scrolling when modal is open to prevent background movement
+                lenis.stop();
+            } else {
+                // Hide inner content first for animation
+                modalContent.classList.remove('scale-100', 'opacity-100');
+                modalContent.classList.add('scale-95', 'opacity-0');
+
+                // Wait for inner content to shrink/fade, then hide the whole backdrop
+                setTimeout(() => {
+                    modal.classList.add('opacity-0', 'pointer-events-none');
+                    lenis.start(); // Resume scrolling
+                }, 300);
+            }
+        }
+        // --- BUY BUTTON COMEDY ACTION --- //
+        function buyJoke() {
+            alert("AuraPen no carrinho... ⏳\n\nBrincadeira! 😂 Você realmente achou que precisava pagar R$ 149,00 por um rolo de plástico que esguicha tinta preta com 'Precisão Cirúrgica'?\n\nEu sou uma Inteligência Artificial e nem eu sou tão sofisticada a ponto de ser convencida por essa landing page toda pomposa. Vai usar uma caneta Bic que o design minimalista dela custa R$ 2,00 na papelaria da esquina, burguês! 🖋️💸");
+        }
     </script>
 </body>
 
