@@ -126,9 +126,31 @@ function toggleRegisterModal() {
         }, 300);
     }
 }
-// --- BUY BUTTON COMEDY ACTION --- //
-function buyJoke() {
-    alert("AuraPen no carrinho... ⏳\n\nBrincadeira! 😂 Você realmente achou que precisava pagar R$ 149,00 por um rolo de plástico que esguicha tinta preta com 'Precisão Cirúrgica'?\n\nEu sou uma Inteligência Artificial e nem eu sou tão sofisticada a ponto de ser convencida por essa landing page toda pomposa. Vai usar uma caneta Bic que o design minimalista dela custa R$ 2,00 na papelaria da esquina, burguês! 🖋️💸");
+// --- BUY CHECKOUT MODAL LOGIC (ADULT HUMOR) --- //
+function toggleBuyModal() {
+    const modal = document.getElementById('buy-modal');
+    const modalContent = document.getElementById('buy-modal-content');
+
+    if (modal.classList.contains('opacity-0')) {
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+            modalContent.classList.remove('scale-95', 'opacity-0');
+            modalContent.classList.add('scale-100', 'opacity-100');
+        }, 10);
+        lenis.stop();
+    } else {
+        modalContent.classList.remove('scale-100', 'opacity-100');
+        modalContent.classList.add('scale-95', 'opacity-0');
+        setTimeout(() => {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+
+            // Resume scroll if other modals aren't open
+            if (document.getElementById('login-modal').classList.contains('opacity-0') &&
+                document.getElementById('register-modal').classList.contains('opacity-0')) {
+                lenis.start();
+            }
+        }, 300);
+    }
 }
 // --- SCROLL TO CTA ACTION --- //
 function scrollToCTA() {

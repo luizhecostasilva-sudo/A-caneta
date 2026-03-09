@@ -280,7 +280,7 @@
 
                 <!-- Main Buy Button -->
                 <div class="animate-on-scroll delay-300">
-                    <button onclick="buyJoke()"
+                    <button onclick="toggleBuyModal()"
                         class="group relative flex items-center justify-center overflow-hidden rounded-full p-[1px] transform hover:scale-105 transition-all duration-500">
                         <!-- Botão Spinning Glow (adaptado para o fundo escuro) -->
                         <span
@@ -444,6 +444,71 @@
                 Já possui uma conta? <a href="#" class="text-black font-medium hover:underline"
                     onclick="toggleRegisterModal(); setTimeout(toggleLoginModal, 350);">Entrar agora</a>
             </p>
+        </div>
+    </div>
+
+    <!-- Buy Checkout Modal (Absurd Adult Humor) -->
+    <div id="buy-modal"
+        class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-md" onclick="toggleBuyModal()"></div>
+
+        <!-- Modal Content -->
+        <div class="relative bg-white w-full max-w-lg p-10 md:p-12 rounded-3xl shadow-2xl transform scale-95 opacity-0 transition-all duration-500"
+            id="buy-modal-content">
+
+            <!-- Close Button -->
+            <button onclick="toggleBuyModal()"
+                class="absolute top-6 right-6 text-gray-400 hover:text-red-500 transition-colors focus:outline-none">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <!-- Modal Header -->
+            <div class="mb-8 text-center">
+                <div
+                    class="inline-flex items-center justify-center w-16 h-16 bg-red-100 text-red-600 rounded-full mb-6">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                </div>
+                <h3 class="text-3xl font-bold tracking-tight text-gray-900 mb-2">Puta que pariu, sério?</h3>
+                <p class="text-base text-gray-500 font-light leading-relaxed">Você ia mesmo torrar a porra de <span
+                        class="text-black font-bold">R$ 149,00</span> pra comprar um canudo de plástico chique?</p>
+            </div>
+
+            <!-- Absurd Receipt -->
+            <div class="bg-gray-50 rounded-2xl p-6 mb-8 border border-gray-100">
+                <div class="flex justify-between items-center mb-3 text-sm">
+                    <span class="text-gray-500 font-mono">1x AuraPen "Precisão"</span>
+                    <span class="font-bold text-gray-900">R$ 2,50</span>
+                </div>
+                <div class="flex justify-between items-center mb-3 text-sm">
+                    <span class="text-gray-500 font-mono">Taxa de Otário Premium</span>
+                    <span class="font-bold text-gray-900">R$ 146,50</span>
+                </div>
+                <div class="w-full h-px bg-gray-200 my-4"></div>
+                <div class="flex justify-between items-center text-lg">
+                    <span class="font-bold font-mono uppercase tracking-widest text-black">Total a roubar</span>
+                    <span class="font-bold text-red-600">R$ 149,00</span>
+                </div>
+            </div>
+
+            <p class="text-sm text-gray-500 text-center italic mb-8">
+                "Vai comprar uma Bic de 2 conto, enfiar o resto no rabo de pinga e me agradece depois, seu corno!" <br>—
+                Ass: A Inteligência Artificial.
+            </p>
+
+            <button onclick="toggleBuyModal()"
+                class="w-full py-4 bg-red-600 text-white text-xs font-mono uppercase tracking-widest font-bold rounded-xl hover:bg-red-700 transition-colors shadow-lg shadow-red-600/20">
+                Criar vergonha na cara
+            </button>
         </div>
     </div>
 
